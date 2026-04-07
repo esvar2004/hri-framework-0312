@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLAM Mission Control</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>SLAM Mission Control</h1>
+        <div class="header-right">
+            <div class="session-selector">
+                <label>Session:</label>
+                <select id="sessionSelect">
+                    <option value="">Select a session...</option>
+                </select>
+                <button class="btn-sm secondary" onclick="refreshRecordings()">Refresh</button>
+            </div>
+            <div class="status">
+                <span class="status-dot" id="robotDot"></span>
+                <span id="robotStatus">Robot: disconnected</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main">
+        <!-- Left: Pipeline sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header" onclick="toggleSidebar()">
+                <span>Pipeline</span>
+                <span class="sidebar-toggle" id="sidebarToggle">&#9664;</span>
+            </div>
+            <div class="sidebar-content" id="sidebarContent">
+                <!-- Record panel (shown when no session selected) -->
+                <div class="phases" id="recordPanel">
+                    <div class="phase">
+                        <div class="phase-header">
+                            <span class="phase-num">1</span>
+                            <span class="phase-title">Record</span>
+                            <span class="phase-status" id="ph1Status">idle</span>
+                        </div>
+                        <div class="phase-controls">
+                            <input type="number" id="recordDuration" value="60" min="10" max="600" title="Duration (s)">
+                            <button onclick="startRecording()">Record</button>
+                            <button class="secondary" onclick="stopRecording()">Stop</button>
+                        </div>
+                    </div>
+                    <p style="color:#777;font-size:12px;padding:8px;">Select a session above to access the pipeline.</p>
+                </div>
+
+                <!-- Pipeline panel (shown when session selected) -->
+                <div class="phases hidden" id="pipelinePanel">
+                    <!-- Phase 2: Build Map -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <span class="phase-num">1</span>
+                            <span class="phase-title">Build Map</span>
+                            <span class="phase-status" id="ph2Status">idle</span>
+                        </div>
+                        <div class="phase-controls">
+                            <button onclick="buildMap()">Build</button>
+                        </div>
+                    </div>
+
+                    <!-- Phase 3: Detect Objects -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <span class="phase-num">2</span>
+                            <span class="phase-title">Detect Objects</span>
+                            <span class="phase-status" id="ph3Status">idle</span>
+                        </div>
+                        <div class="phase-params">
+                            <label>Confidence <input type="number" id="detectConfidence" value="0.5" min="0.1" max="1.0" step="0.05"></label>
+                            <label>Min detections <input type="number" id="detectMinDet" value="5" min="1" max="50"></label>
+                        </div>
+                        <div class="phase-controls">
+                            <button onclick="detectObjects()">Detect</button>
+                        </div>
+                    </div>
+
+                    <!-- Phase 4: 3DGS Export -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <span class="phase-num">3</span>
+                            <span class="phase-title">3DGS Export</span>
+                            <span class="phase-status" id="ph6Status">idle</span>
+                        </div>
+                        <div class="phase-params">
+                            <label>Every Nth frame <input type="number" id="exportEvery" value="10" min="1" max="100"></label>
+                        </div>
+                        <div class="phase-controls">
+                            <button onclick="startExport3DGS()">Export</button>
+                        </div>
+                    </div>
+
+                    <!-- Phase 5: Go Live -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <span class="phase-num">4</span>
+                            <span class="phase-title">Go Live</span>
+                            <span class="phase-status" id="ph4Status">idle</span>
+                        </div>
+                        <div class="phase-controls">
+                            <input type="number" id="primeSkip" value="17" min="1" max="50" title="Prime skip" style="width:45px">
+                            <button onclick="goLive()">Live</button>
+                            <button class="secondary" onclick="stopLive()">Stop</button>
+                        </div>
+                    </div>
+
+                    <!-- Phase 5: Launch Robot -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <span class="phase-num">5</span>
+                            <span class="phase-title">Robot</span>
+                            <span class="phase-status" id="ph5Status">idle</span>
+                        </div>
+                        <div class="phase-controls">
+                            <button onclick="launchRobot()">Launch</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Log output -->
+                <div class="log-area" id="logArea"></div>
+            </div>
+        </div>
+
+        <!-- Center: Camera feeds + Chat -->
+        <div class="center-panel">
+            <!-- Camera feeds -->
+            <div class="camera-section">
+                <div class="camera-tabs">
+                    <button class="cam-tab active" id="tabOperator" onclick="switchCam('operator')">Operator POV</button>
+                    <button class="cam-tab" id="tabRobot" onclick="switchCam('robot')">Robot POV</button>
+                    <button class="cam-tab" id="tabSplit" onclick="switchCam('split')">Split View</button>
+                </div>
+                <div class="camera-feeds">
+                    <div class="feed-container" id="feedContainer">
+                        <div class="feed" id="feedOperator">
+                            <img src="/api/stream/operator" alt="Operator POV" id="imgOperator">
+                            <div class="feed-label">Operator</div>
+                            <div class="feed-offline" id="offlineOperator">No feed</div>
+                        </div>
+                        <div class="feed hidden" id="feedRobot">
+                            <img src="/api/stream/robot" alt="Robot POV" id="imgRobot">
+                            <div class="feed-label">Robot</div>
+                            <div class="feed-offline" id="offlineRobot">No feed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat -->
+            <div class="chat-section">
+                <div class="objects-bar" id="objectsBar">
+                    <span style="color: #555;">No objects loaded</span>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="msg system">
+                        <div class="msg-bubble">Select a session and launch the robot to start chatting.</div>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Tell the robot what to do..."
+                           onkeydown="if(event.key==='Enter') sendChat()" disabled>
+                    <button id="chatSend" onclick="sendChat()" disabled>Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

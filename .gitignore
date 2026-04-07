@@ -1,0 +1,116 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Claude Code
+.claude/
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Workspace and outputs - keep only .gitkeep
+workspace/*.bag
+workspace/*.png
+workspace/*.jpg
+workspace/*Trajectory*.txt
+workspace/*MapPoints*.txt
+workspace/*_orbslam/
+workspace/*.osa
+workspace/*.txt
+calibration_images_*/
+workspace/live_stream/
+workspace/recordings/
+workspace/euroc/
+workspace/tum_a/
+workspace/tum_b/
+
+# Raw sensor data
+imu/
+recording/
+
+# YOLO detection outputs
+workspace/detections/
+
+# Calibration outputs
+*.yaml.backup
+calibration_*.txt
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docker
+.dockerignore.tmp
+
+# Logs
+*.log
+
+# Large dataset files
+*.tgz
+*.zip
+*.tar.gz
+rgbd_dataset_*/
+MH_*/
+
+# Recordings (large sensor data)
+workspace/recordings-*/
+
+# YOLO model weights
+*.pt
+
+# State files
+state/
+
+# Local-only directories
+figures/
+instructions/
+
+# Workspace session outputs
+workspace/session_*/
+workspace/semantic_map.json
+
+# Stats / experiment logs (committed intentionally in workspace/stats/)
+workspace/stats/*.log
+
+# 3DGS outputs
+*.ply
+*.splat
+
+config/checkerboard_pattern.pdf
+workspace/map_keyframes/

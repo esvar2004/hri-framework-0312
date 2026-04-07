@@ -1,0 +1,4 @@
+session,config,record_duration_cfg_s,record_duration_actual_s,map_build_time_s,detect_objects_time_s,go_live_time_s,notes
+session_20260326_194431,stereo,120,119.986,132,54,N/A,map_build_time from slam_processor.log first→last pose log line (excludes vocab load ~7s and post-replay wait)
+session_20260330_180926,stereo,150,150.008,163,60,N/A,map_build_time from slam_processor.log first→last pose log line (excludes vocab load ~7s and post-replay wait)
+session_20260330_210913,stereo,150,150.006,162,39,N/A,map_build_time from slam_processor.log first→last pose log line (excludes vocab load ~7s and post-replay wait)

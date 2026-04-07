@@ -1,0 +1,11 @@
+session,message_id,action_type,target,latency_s
+workspace/recordings/session_20260330_180926,da23d0c6,none,,60.1581
+workspace/recordings/session_20260330_180926,e9d577d2,none,,116.5427
+workspace/recordings/session_20260330_180926,f74fd586,list_objects,,22.3438
+workspace/recordings/session_20260330_180926,99cd0247,look_at,,12.9228
+workspace/recordings/session_20260330_180926,d5257a6f,none,,0.002
+workspace/recordings/session_20260330_180926,d9be9246,go_to,bed_2,0.0008
+workspace/recordings/session_20260330_180926,85920605,look_at,,35.6505
+workspace/recordings/session_20260330_180926,cbac8501,none,,0.0107
+workspace/recordings/session_20260330_180926,6f0f291c,look_at,chair_1,0.0006
+workspace/recordings/session_20260330_180926,f5a7b066,none,,28.7394

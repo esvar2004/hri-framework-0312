@@ -1,0 +1,64 @@
+%YAML:1.0
+---
+
+# Camera calibration parameters
+# Generated: 2026-01-14 10:40:24
+# Resolution: 640x480
+# Reprojection error: 0.1456 pixels
+# Images used: 23
+
+# Camera model
+Camera.type: "PinHole"
+
+# Camera calibration parameters
+Camera.fx: 493.560226
+Camera.fy: 493.587898
+Camera.cx: 329.637291
+Camera.cy: 220.870121
+
+# Distortion parameters (Brown-Conrady model)
+Camera.k1: -0.095293
+Camera.k2: 0.442297
+Camera.p1: -0.018041
+Camera.p2: 0.005729
+Camera.k3: -0.497013
+
+# Camera resolution
+Camera.width: 640
+Camera.height: 480
+
+# Camera frames per second
+Camera.fps: 30.0
+
+# Color order of the images (0: BGR, 1: RGB)
+Camera.RGB: 1
+
+# ORB Extractor Parameters
+# Number of features per image
+# INCREASED from 1000 to 2000 for more robust tracking
+ORBextractor.nFeatures: 2000
+
+# Scale factor between levels in the scale pyramid
+ORBextractor.scaleFactor: 1.2
+
+# Number of levels in the scale pyramid
+ORBextractor.nLevels: 8
+
+# Fast threshold
+# Image is divided into a grid. At each cell FAST are extracted.
+# Threshold for FAST. Decrease if there are not enough features.
+# LOWERED thresholds to extract more features in challenging conditions
+ORBextractor.iniThFAST: 12
+ORBextractor.minThFAST: 5
+
+# Viewer Parameters
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500
